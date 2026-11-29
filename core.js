@@ -252,7 +252,6 @@
 
   function findBreakevens(points) {
     if (!Array.isArray(points)) throw new Error('Payoff points must be supplied as a list.');
-    if (points.length < 2) return [];
     const normalized = Array.from(points, point => {
       if (!Array.isArray(point) || point.length < 2 ||
           !Number.isFinite(point[0]) || !Number.isFinite(point[1])) {
@@ -260,6 +259,7 @@
       }
       return [point[0], point[1]];
     });
+    if (normalized.length < 2) return [];
     for (let index = 1; index < normalized.length; index += 1) {
       if (normalized[index][0] <= normalized[index - 1][0]) {
         throw new Error('Payoff prices must be strictly increasing.');

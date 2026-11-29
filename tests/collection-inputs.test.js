@@ -16,5 +16,7 @@ assert.throws(() => payoffPriceGrid(100, sparseStrikes), /Strike is required/);
 
 const sparsePoints = Array(2);
 assert.throws(() => findBreakevens(sparsePoints), /finite price and P&L/);
+assert.throws(() => findBreakevens([undefined]), /finite price and P&L/);
+assert.throws(() => findBreakevens([[100, Number.NaN]]), /finite price and P&L/);
 
 console.log('Collection inputs reject malformed and sparse values');
