@@ -16,6 +16,14 @@ for (const id of ['oK1', 'oP1', 'oK2', 'oP2']) {
   labels[id] = {textContent: ''};
 }
 fields.oType = {value: 'call'};
+for (const [id, value] of Object.entries({oSpot: '124', oQty: '1', oMult: '100'})) {
+  fields[id] = {value};
+}
+fields.oResults = {innerHTML: ''};
+fields.oChart = {
+  innerHTML: '',
+  removeAttribute: () => {},
+};
 const document = {
   getElementById: id => fields[id],
   querySelectorAll: () => [],
@@ -58,5 +66,13 @@ assert.deepEqual(select('bull').map(field => field.label), [
 assert.deepEqual(select('bear').map(field => field.label), [
   'Long put strike', 'Long put premium', 'Short put strike', 'Short put premium'
 ]);
+
+fields.oType.value = 'strangle';
+fields.oK1.value = '120';
+fields.oP1.value = '2';
+fields.oK2.value = '';
+fields.oP2.value = '3';
+vm.runInContext('calcOptions()', context);
+assert.match(fields.oResults.innerHTML, /Call strike is required\./);
 
 console.log('Option fields match the selected strategy');
