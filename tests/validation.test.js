@@ -63,11 +63,22 @@ assert.match(elements.pResults.innerHTML, /Annualized IV is required/);
 const chartAttributes = {};
 elements.oChart = {
   innerHTML: '',
-  setAttribute: (name, value) => { chartAttributes[name] = value; }
+  setAttribute: (name, value) => { chartAttributes[name] = value; },
+  removeAttribute: name => { delete chartAttributes[name]; }
 };
 vm.runInContext("drawChart([[90, -25], [110, 75]], 'oChart')", context);
 assert.equal(chartAttributes.role, 'img');
 assert.match(chartAttributes['aria-label'], /stock prices.*P&L ranges/);
 assert.match(elements.oChart.innerHTML, /aria-hidden="true"/);
+
+Object.assign(elements, {
+  oType: {value: 'call'}, oSpot: {value: '100'}, oK1: {value: '100'},
+  oP1: {value: '2'}, oK2: {value: ''}, oP2: {value: ''},
+  oQty: {value: '1'}, oMult: {value: '100'}, oResults: {innerHTML: ''}
+});
+vm.runInContext('calcOptions()', context);
+assert.match(elements.oResults.innerHTML, /Maximum P&L.*Unlimited/);
+assert.match(elements.oResults.innerHTML, /Maximum loss.*\$200\.00/);
+assert.match(elements.oResults.innerHTML, /Net debit.*\$200\.00/);
 console.log('input validation and page handler regression tests passed');
 

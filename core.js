@@ -148,6 +148,36 @@
     return payoff;
   }
 
+  function optionRiskProfile({ strategy, longStrike, longPremium,
+    shortStrike = 0, shortPremium = 0, contracts = 1, contractMultiplier = 100 }) {
+    const parameters = {
+      strategy, stockPrice: 0, longStrike, longPremium, shortStrike,
+      shortPremium, contracts, contractMultiplier
+    };
+    // optionPayoff performs the shared strategy and numeric validation.
+    optionPayoff(parameters);
+    const criticalPrices = [0, finiteNumber(longStrike, 'Long strike')];
+    if (['bull', 'bear', 'strangle'].includes(strategy)) {
+      criticalPrices.push(finiteNumber(shortStrike, 'Short strike'));
+    }
+    const payoffs = [...new Set(criticalPrices)].map(stockPrice =>
+      optionPayoff({ ...parameters, stockPrice }));
+    const unboundedUpside = ['call', 'straddle', 'strangle'].includes(strategy);
+    const scale = finiteNumber(contracts, 'Contracts') *
+      finiteNumber(contractMultiplier, 'Contract multiplier');
+    const netPremiumPerShare = ['bull', 'bear'].includes(strategy)
+      ? finiteNumber(longPremium, 'Long premium') -
+        finiteNumber(shortPremium, 'Second premium')
+      : finiteNumber(longPremium, 'Long premium') +
+        (['straddle', 'strangle'].includes(strategy)
+          ? finiteNumber(shortPremium, 'Second premium') : 0);
+    return {
+      maximumPnl: unboundedUpside ? Infinity : Math.max(...payoffs),
+      maximumLoss: Math.max(0, -Math.min(...payoffs)),
+      netPremium: netPremiumPerShare * scale
+    };
+  }
+
   function multiLegPayoff({ stockPrice, legs, contracts = 1, contractMultiplier = 100 }) {
     stockPrice = finiteNumber(stockPrice, 'Stock price');
     contracts = finiteNumber(contracts, 'Contracts');
@@ -401,7 +431,8 @@
     return (lowVol + highVol) / 2;
   }
 
-  return { sizePosition, earningsSummary, optionPayoff, multiLegPayoff, payoffPriceGrid,
+  return { sizePosition, earningsSummary, optionPayoff, optionRiskProfile,
+    multiLegPayoff, payoffPriceGrid,
     probabilityOfProfit, findBreakevens, optionPrice, optionGreeks, impliedVolatility };
 });
 
