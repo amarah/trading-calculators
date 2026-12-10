@@ -209,6 +209,9 @@
     }
     const years = days / 365;
     const standardDeviation = volatility * Math.sqrt(years);
+    if (!Number.isFinite(standardDeviation) || standardDeviation <= 0) {
+      throw new Error('Inputs produce a probability outside the supported numeric range.');
+    }
     const z = (Math.log(breakeven / spot) - (drift - volatility ** 2 / 2) * years)
       / standardDeviation;
     const probability = direction === 'above' ? 1 - normalCdf(z) : normalCdf(z);
@@ -218,9 +221,11 @@
       rangeLow: spot * Math.exp((drift - volatility ** 2 / 2) * years - standardDeviation),
       rangeHigh: spot * Math.exp((drift - volatility ** 2 / 2) * years + standardDeviation)
     };
-    if (!Number.isFinite(result.rangeLow) || !Number.isFinite(result.rangeHigh) ||
+    if (!Number.isFinite(result.probability) || result.probability < 0 ||
+        result.probability > 1 || !Number.isFinite(result.rangeLow) ||
+        !Number.isFinite(result.rangeHigh) ||
         result.rangeLow <= 0 || result.rangeHigh <= 0) {
-      throw new Error('Inputs produce a price range outside the supported numeric range.');
+      throw new Error('Inputs produce a probability or price range outside the supported numeric range.');
     }
     return result;
   }
