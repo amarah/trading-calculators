@@ -376,6 +376,11 @@
     const years = days / 365;
     const discountedSpot = spot * Math.exp(-dividendYield * years);
     const discountedStrike = strike * Math.exp(-rate * years);
+    if (!Number.isFinite(years) || years <= 0 ||
+        !Number.isFinite(discountedSpot) || discountedSpot <= 0 ||
+        !Number.isFinite(discountedStrike) || discountedStrike <= 0) {
+      throw new Error('Inputs produce option price bounds outside the supported numeric range.');
+    }
     const lower = type === 'call'
       ? Math.max(0, discountedSpot - discountedStrike)
       : Math.max(0, discountedStrike - discountedSpot);
