@@ -75,6 +75,9 @@
       .map(value => finiteNumber(value, 'Historical move'));
     if (moves.some(value => value < 0)) throw new Error('Historical moves cannot be negative.');
     const straddle = callPrice + putPrice;
+    if (!Number.isFinite(straddle)) {
+      throw new Error('Combined option premium is outside the supported numeric range.');
+    }
     if (straddle >= spot) {
       throw new Error('Combined option premium must be less than the stock price.');
     }
