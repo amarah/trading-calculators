@@ -67,6 +67,12 @@ assert.deepEqual(select('bear').map(field => field.label), [
   'Long put strike', 'Long put premium', 'Short put strike', 'Short put premium'
 ]);
 
+fields.oResults.innerHTML = 'Old call result';
+fields.oChart.innerHTML = '<svg>Old call chart</svg>';
+select('put');
+assert.equal(fields.oResults.innerHTML, '');
+assert.equal(fields.oChart.innerHTML, '');
+
 fields.oType.value = 'strangle';
 fields.oK1.value = '120';
 fields.oP1.value = '2';
