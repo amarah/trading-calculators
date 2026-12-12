@@ -109,7 +109,7 @@
     if (stockPrice < 0 || longStrike <= 0 || longPremium < 0 ||
         contracts <= 0 || !Number.isInteger(contracts) || contractMultiplier <= 0 ||
         !Number.isInteger(contractMultiplier)) {
-      throw new Error('Prices must be valid nonnegative values; strikes, contracts, and contract multiplier must be positive whole numbers.');
+      throw new Error('Stock price and premiums must be nonnegative; strikes must be positive; contracts and contract multiplier must be positive whole numbers.');
     }
     const needsShortStrike = ['bull', 'bear', 'strangle'].includes(strategy);
     const needsShortPremium = ['bull', 'bear', 'straddle', 'strangle'].includes(strategy);

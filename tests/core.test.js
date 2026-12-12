@@ -45,6 +45,8 @@ assert.throws(() => earningsSummary({ spot: 5, callPrice: 4, putPrice: 2 }), /le
 
 assert.equal(optionPayoff({ strategy: 'call', stockPrice: 110, longStrike: 100,
   longPremium: 3, contracts: 2 }), 1400);
+assert.equal(optionPayoff({ strategy: 'call', stockPrice: 101, longStrike: 100.25,
+  longPremium: 0.25 }), 50);
 assert.equal(optionPayoff({ strategy: 'put', stockPrice: 90, longStrike: 100,
   longPremium: 3 }), 700);
 assert.equal(optionPayoff({ strategy: 'bull', stockPrice: 120, longStrike: 100,

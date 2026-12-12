@@ -9,11 +9,11 @@ const legs = [{ side: 'long', type: 'call', strike: 100, premium: 3 }];
 for (const contractMultiplier of [0.5, 1.5, 99.9]) {
   assert.throws(
     () => optionPayoff({ ...option, contractMultiplier }),
-    /contract multiplier must be positive whole numbers/,
+    /contracts and contract multiplier must be positive whole numbers/,
   );
   assert.throws(
     () => multiLegPayoff({ stockPrice: 110, legs, contractMultiplier }),
-    /contract multiplier must be positive whole numbers/,
+    /contracts and contract multiplier must be positive whole numbers/,
   );
 }
 
