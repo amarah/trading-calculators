@@ -107,9 +107,9 @@
       throw new Error('Strategy is not supported.');
     }
     if (stockPrice < 0 || longStrike <= 0 || longPremium < 0 ||
-        contracts <= 0 || !Number.isInteger(contracts) || contractMultiplier <= 0 ||
-        !Number.isInteger(contractMultiplier)) {
-      throw new Error('Stock price and premiums must be nonnegative; strikes must be positive; contracts and contract multiplier must be positive whole numbers.');
+        contracts <= 0 || !Number.isSafeInteger(contracts) || contractMultiplier <= 0 ||
+        !Number.isSafeInteger(contractMultiplier)) {
+      throw new Error('Stock price and premiums must be nonnegative; strikes must be positive; contracts and contract multiplier must be positive whole numbers within the supported range.');
     }
     const needsShortStrike = ['bull', 'bear', 'strangle'].includes(strategy);
     const needsShortPremium = ['bull', 'bear', 'straddle', 'strangle'].includes(strategy);
@@ -155,9 +155,9 @@
     stockPrice = finiteNumber(stockPrice, 'Stock price');
     contracts = finiteNumber(contracts, 'Contracts');
     contractMultiplier = finiteNumber(contractMultiplier, 'Contract multiplier');
-    if (stockPrice < 0 || contracts <= 0 || !Number.isInteger(contracts) ||
-        contractMultiplier <= 0 || !Number.isInteger(contractMultiplier)) {
-      throw new Error('Stock price cannot be negative; contracts and contract multiplier must be positive whole numbers.');
+    if (stockPrice < 0 || contracts <= 0 || !Number.isSafeInteger(contracts) ||
+        contractMultiplier <= 0 || !Number.isSafeInteger(contractMultiplier)) {
+      throw new Error('Stock price cannot be negative; contracts and contract multiplier must be positive whole numbers within the supported range.');
     }
     if (!Array.isArray(legs) || !legs.length) throw new Error('Add at least one option leg.');
     const perShare = Array.from(legs).reduce((sum, leg, index) => {
