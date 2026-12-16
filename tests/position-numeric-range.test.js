@@ -7,6 +7,14 @@ assert.throws(() => sizePosition({
   entry: 1,
   stop: 0,
   target: Number.MAX_VALUE
-}), /position values outside the supported numeric range/);
+}), /outside the supported numeric range/);
 
-console.log('Position sizing numeric overflow is rejected');
+assert.throws(() => sizePosition({
+  account: Number.MAX_SAFE_INTEGER,
+  riskPercent: 100,
+  entry: 1,
+  stop: 0.5,
+  target: 2
+}), /whole-share counts outside the supported numeric range/);
+
+console.log('Position sizing numeric overflow and imprecise share counts are rejected');

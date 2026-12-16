@@ -40,6 +40,9 @@
     const riskShares = Math.floor(riskBudget / riskPerShare);
     const allocationShares = Math.floor(allocationBudget / entry);
     const shares = Math.max(0, Math.min(riskShares, allocationShares));
+    if (![riskShares, allocationShares, shares].every(Number.isSafeInteger)) {
+      throw new Error('Inputs produce whole-share counts outside the supported numeric range.');
+    }
     const result = {
       riskBudget,
       allocationBudget,
