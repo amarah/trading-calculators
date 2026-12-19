@@ -39,5 +39,5 @@ for (const scenario of ['next', 'previous', 'only']) {
   assert.equal(elements.lChart.innerHTML, '');
 }
 
-assert.match(html, /<button\b[^>]*id="addLegButton"[^>]*onclick="addLeg\(\)"/);
+assert.match(html, /<button\b[^>]*id="addLegButton"[^>]*onclick="addLeg\(true\)"/);
 console.log('Removing a leg keeps keyboard focus in the builder');
