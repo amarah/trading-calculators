@@ -15,6 +15,19 @@ A small collection of browser-based tools for practical trading analysis. No bac
 
 Open `index.html` in a browser. Everything runs on the client.
 
+## Export payoff data
+
+In Options Payoff or Multi-Leg Builder, calculate a strategy and select
+**Download payoff CSV**. The file contains the displayed chart's stock prices
+and total expiration P&L in USD, including premiums, contract counts, and the
+contract multiplier. Values use decimal points without currency symbols,
+thousands separators, or display rounding.
+
+Editing inputs or adding/removing legs disables the download until you
+calculate again. Each calculator keeps its own result. The CSV contains only
+the plotted price range, not every possible outcome or the strategy's inputs.
+No data is uploaded.
+
 ## Tests
 
 The calculations and page input handlers have dependency-free Node tests:
