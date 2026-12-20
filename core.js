@@ -302,6 +302,21 @@
     return roots.sort((left, right) => left - right);
   }
 
+  function payoffCsv(points) {
+    if (!Array.isArray(points) || !points.length) {
+      throw new Error('Calculate payoff points before exporting.');
+    }
+    const rows = Array.from(points, point => {
+      if (!Array.isArray(point) || point.length !== 2 ||
+          !Number.isFinite(point[0]) || point[0] < 0 || !Number.isFinite(point[1])) {
+        throw new Error('Payoff export needs a nonnegative price and finite P&L for each row.');
+      }
+      // Numeric cells only, with no locale formatting or display rounding.
+      return `${point[0]},${point[1]}`;
+    });
+    return 'stock_price_usd,pnl_usd\r\n' + rows.join('\r\n') + '\r\n';
+  }
+
   function optionPrice({ type, spot, strike, years, rate = 0, dividendYield = 0, volatility }) {
     spot = finiteNumber(spot, 'Stock price');
     strike = finiteNumber(strike, 'Strike');
@@ -417,7 +432,7 @@
     return (lowVol + highVol) / 2;
   }
 
-  return { sizePosition, earningsSummary, optionPayoff, multiLegPayoff, payoffPriceGrid,
+  return { sizePosition, earningsSummary, optionPayoff, multiLegPayoff, payoffPriceGrid, payoffCsv,
     probabilityOfProfit, findBreakevens, optionPrice, optionGreeks, impliedVolatility };
 });
 
