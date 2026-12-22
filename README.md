@@ -15,6 +15,10 @@ A small collection of browser-based tools for practical trading analysis. No bac
 
 Open `index.html` in a browser. Everything runs on the client.
 
+Press Enter in a numeric input to calculate the current tool. Dropdowns keep
+their native keyboard controls; use the Calculate button after selecting an
+option. Enter does not trigger a calculation while composing text.
+
 ## Tests
 
 The calculations and page input handlers have dependency-free Node tests:

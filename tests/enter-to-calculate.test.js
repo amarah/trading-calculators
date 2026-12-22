@@ -31,7 +31,7 @@ let prevented = false;
 keydown({
   key: 'Enter',
   target: {
-    matches: selector => selector === 'input,select',
+    matches: selector => selector.split(',').includes('input'),
     closest: selector => selector === 'section' ? {id: 'risk'} : null,
   },
   preventDefault() { prevented = true; },
@@ -41,4 +41,26 @@ assert.equal(prevented, true);
 assert.match(elements.rResults.innerHTML, /Shares/);
 assert.match(elements.rResults.innerHTML, />20</);
 
-console.log('Enter calculates the active tool from its inputs');
+for (const [tag, overrides] of [
+  ['select', {}],
+  ['button', {}],
+  ['input', {isComposing: true}],
+  ['input', {defaultPrevented: true}],
+  ['input', {key: 'Escape'}],
+]) {
+  elements.rResults.innerHTML = 'Unchanged result';
+  let cancelled = false;
+  keydown({
+    key: 'Enter',
+    target: {
+      matches: selector => selector.split(',').includes(tag),
+      closest: () => ({id: 'risk'}),
+    },
+    preventDefault() { cancelled = true; },
+    ...overrides,
+  });
+  assert.equal(cancelled, false, `Do not intercept ${tag}: ${JSON.stringify(overrides)}`);
+  assert.equal(elements.rResults.innerHTML, 'Unchanged result');
+}
+
+console.log('Enter calculates from inputs without intercepting native controls or composition');
