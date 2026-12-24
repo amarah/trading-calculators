@@ -44,6 +44,7 @@
       throw new Error('Inputs produce whole-share counts outside the supported numeric range.');
     }
     const result = {
+      direction: stop < entry ? 'Long' : 'Short',
       riskBudget,
       allocationBudget,
       riskShares,
@@ -54,7 +55,7 @@
       targetPnL: shares * Math.abs(target - entry),
       rewardRisk: Math.abs(target - entry) / riskPerShare,
       constraint: allocationShares === riskShares ? 'Both limits'
-        : allocationShares < riskShares ? 'Buying power' : 'Risk limit'
+        : allocationShares < riskShares ? 'Allocation limit' : 'Risk limit'
     };
     if (Object.values(result).some(value =>
       typeof value === 'number' && !Number.isFinite(value))) {

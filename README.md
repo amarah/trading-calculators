@@ -29,6 +29,12 @@ node --test tests/*.test.js
 
 ## Limits
 
+Position sizing infers a long trade when the stop is below entry and a short
+trade when it is above entry, and shows that direction in the results. The
+allocation limit caps position notional, not broker buying power. Short-sale
+margin, borrow availability, and borrow fees are not modeled. Actual stop risk
+assumes execution at the entered stop price; gaps and slippage can increase it.
+
 Payoff charts start with a range around 50% to 150% of the reference price,
 then expand when needed to include every option strike with padding. This
 preserves tight spreads, deep strikes, and narrow profit zones when calculating

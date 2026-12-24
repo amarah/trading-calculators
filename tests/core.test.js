@@ -8,7 +8,7 @@ assert.equal(capped.riskShares, 1000);
 assert.equal(capped.allocationShares, 100);
 assert.equal(capped.shares, 100);
 assert.equal(capped.capitalUsed, 10_000);
-assert.equal(capped.constraint, 'Buying power');
+assert.equal(capped.constraint, 'Allocation limit');
 
 const riskLimited = sizePosition({ account: 10_000, riskPercent: 1, entry: 100, stop: 95, target: 110 });
 assert.equal(riskLimited.shares, 20);
