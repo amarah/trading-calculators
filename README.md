@@ -19,6 +19,9 @@ Press Enter in a numeric input to calculate the current tool. Dropdowns keep
 their native keyboard controls; use the Calculate button after selecting an
 option. Enter does not trigger a calculation while composing text.
 
+See the [worked examples](docs/worked-examples.md) for inputs and expected
+results for all six tools, including premium units and how to read the outputs.
+
 ## Tests
 
 The calculations and page input handlers have dependency-free Node tests:
