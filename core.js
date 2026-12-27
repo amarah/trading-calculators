@@ -14,6 +14,31 @@
     return number;
   }
 
+  function decimalRatio(value) {
+    // Use the validated Number's decimal representation, including exponents.
+    // Integer ratios keep subtraction/division exact at whole-share boundaries.
+    const [mantissa, exponent = '0'] = String(value).split('e');
+    const [whole, fractional = ''] = mantissa.split('.');
+    const coefficient = BigInt(whole + fractional);
+    const power = Number(exponent) - fractional.length;
+    return power >= 0
+      ? [coefficient * 10n ** BigInt(power), 1n]
+      : [coefficient, 10n ** BigInt(-power)];
+  }
+
+  function wholeSharesForBudget(account, percent, entry, stop = 0) {
+    const [accountN, accountD] = decimalRatio(account);
+    const [percentN, percentD] = decimalRatio(percent);
+    const [entryN, entryD] = decimalRatio(entry);
+    const [stopN, stopD] = decimalRatio(stop);
+    const difference = entryN * stopD - stopN * entryD;
+    const costN = difference < 0n ? -difference : difference;
+    // Inputs are nonnegative and cost is positive after sizePosition validation.
+    // BigInt division floors exactly; no epsilon can admit an over-budget share.
+    return Number((accountN * percentN * entryD * stopD)
+      / (accountD * percentD * 100n * costN));
+  }
+
   function sizePosition({ account, riskPercent, entry, stop, target, maxAllocationPercent = 100 }) {
     account = finiteNumber(account, 'Account value');
     riskPercent = finiteNumber(riskPercent, 'Risk per trade');
@@ -37,8 +62,8 @@
     }
     const riskBudget = account * riskPercent / 100;
     const allocationBudget = account * maxAllocationPercent / 100;
-    const riskShares = Math.floor(riskBudget / riskPerShare);
-    const allocationShares = Math.floor(allocationBudget / entry);
+    const riskShares = wholeSharesForBudget(account, riskPercent, entry, stop);
+    const allocationShares = wholeSharesForBudget(account, maxAllocationPercent, entry);
     const shares = Math.max(0, Math.min(riskShares, allocationShares));
     if (![riskShares, allocationShares, shares].every(Number.isSafeInteger)) {
       throw new Error('Inputs produce whole-share counts outside the supported numeric range.');
