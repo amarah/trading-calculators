@@ -116,7 +116,17 @@
     const sampleStdDev = moves.length > 1
       ? Math.sqrt(moves.reduce((sum, value) => sum + (value - average) ** 2, 0) / (moves.length - 1)) / 100
       : null;
-    const exceedance = moves.filter(value => value / 100 >= impliedMove).length / moves.length;
+    // Compare percentage moves with the exact decimal premium sum. Dividing
+    // rounded floats can exclude a historical move that equals the cutoff.
+    const [spotN, spotD] = decimalRatio(spot);
+    const [callN, callD] = decimalRatio(callPrice);
+    const [putN, putD] = decimalRatio(putPrice);
+    const cutoffN = 100n * (callN * putD + putN * callD) * spotD;
+    const cutoffD = callD * putD * spotN;
+    const exceedance = moves.filter(value => {
+      const [moveN, moveD] = decimalRatio(value);
+      return moveN * cutoffD >= cutoffN * moveD;
+    }).length / moves.length;
     const result = { straddle, impliedMove, average, sampleStdDev, exceedance };
     if (Object.values(result).some(value =>
       typeof value === 'number' && !Number.isFinite(value))) {

@@ -56,6 +56,12 @@ drift and volatility as its probability estimate. It spans approximately the
 band around today's price. Expected drift is an annualized percentage, matching
 the annualized IV input, and is scaled to the selected days to expiry.
 
+The earnings comparison includes historical moves equal to the implied move.
+It compares the decimal representations of the validated numeric inputs, so
+adding premiums such as 0.10 and 0.20 does not accidentally exclude a 0.30%
+historical move when the stock price is 100. Inputs still have JavaScript's
+numeric precision limit; displayed monetary values are rounded separately.
+
 The IV solver searches annualized volatility from 0.01% through 500%. Premiums
 at or below discounted intrinsic value, or below the price at the minimum
 volatility, produce an input error instead of a misleading floor estimate.
