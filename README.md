@@ -38,6 +38,12 @@ allocation limit caps position notional, not broker buying power. Short-sale
 margin, borrow availability, and borrow fees are not modeled. Actual stop risk
 assumes execution at the entered stop price; gaps and slippage can increase it.
 
+Whole-share budget limits use exact decimal ratios after numeric input parsing.
+For example, a $100 risk budget and prices of $100.20 and $100.10 permit 1,000
+shares, without losing a share to floating-point subtraction. A budget below
+that boundary still rounds down. Monetary outputs remain JavaScript numbers
+rounded for display; input precision is limited to representable numbers.
+
 Payoff charts start with a range around 50% to 150% of the reference price,
 then expand when needed to include every option strike with padding. This
 preserves tight spreads, deep strikes, and narrow profit zones when calculating
@@ -49,6 +55,12 @@ drift and volatility as its probability estimate. It spans approximately the
 16th through 84th percentiles of the modeled terminal price, not a symmetric
 band around today's price. Expected drift is an annualized percentage, matching
 the annualized IV input, and is scaled to the selected days to expiry.
+
+The earnings comparison includes historical moves equal to the implied move.
+It compares the decimal representations of the validated numeric inputs, so
+adding premiums such as 0.10 and 0.20 does not accidentally exclude a 0.30%
+historical move when the stock price is 100. Inputs still have JavaScript's
+numeric precision limit; displayed monetary values are rounded separately.
 
 The IV solver searches annualized volatility from 0.01% through 500%. Premiums
 at or below discounted intrinsic value, or below the price at the minimum
