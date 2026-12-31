@@ -74,6 +74,8 @@ guaranteed by these calculations.
 Expected results: straddle premium **$5**, implied move **5.00%**, implied
 range **$95 to $105**, average historical move **4.00%**, historical sample
 sigma **4.00%**, and historical moves at least as large as implied **33.33%**.
+The **Historical observations** result shows **3**, the denominator behind
+that comparison. A 100% result based on one observation is not a large sample.
 
 The implied move is `(3 + 2) / 100`. Historical inputs are absolute percentage
 moves: enter `8` for either an 8% rise or an 8% fall. Zero is an observation;
@@ -84,7 +86,7 @@ interval, and the historical fraction is not a forecast probability.
 
 Clear all five historical fields to calculate without a sample. The premium,
 implied move, and implied range stay available; historical statistics show
-`No sample` or `N/A`.
+`No sample` or `N/A`, and the observation count becomes **0**.
 
 ## Greeks & IV: units of sensitivity
 

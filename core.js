@@ -86,13 +86,14 @@
       throw new Error('Combined option premium must be less than the stock price.');
     }
     const impliedMove = straddle / spot;
-    if (!moves.length) return { straddle, impliedMove, average: null, sampleStdDev: null, exceedance: null };
+    const sampleSize = moves.length;
+    if (!moves.length) return { straddle, impliedMove, sampleSize, average: null, sampleStdDev: null, exceedance: null };
     const average = moves.reduce((sum, value) => sum + value, 0) / moves.length;
     const sampleStdDev = moves.length > 1
       ? Math.sqrt(moves.reduce((sum, value) => sum + (value - average) ** 2, 0) / (moves.length - 1)) / 100
       : null;
     const exceedance = moves.filter(value => value / 100 >= impliedMove).length / moves.length;
-    const result = { straddle, impliedMove, average, sampleStdDev, exceedance };
+    const result = { straddle, impliedMove, sampleSize, average, sampleStdDev, exceedance };
     if (Object.values(result).some(value =>
       typeof value === 'number' && !Number.isFinite(value))) {
       throw new Error('Inputs produce earnings statistics outside the supported numeric range.');
