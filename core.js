@@ -75,7 +75,7 @@
       throw new Error('Historical moves must be supplied as a list.');
     }
     const moves = Array.from(historicalMoves)
-      .filter(value => String(value).trim() !== '')
+      .filter(value => !(typeof value === 'string' && value.trim() === ''))
       .map(value => finiteNumber(value, 'Historical move'));
     if (moves.some(value => value < 0)) throw new Error('Historical moves cannot be negative.');
     const straddle = callPrice + putPrice;
