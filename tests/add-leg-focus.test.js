@@ -42,4 +42,15 @@ assert.equal(rows.length, 3);
 assert.equal(focused, rows[2]);
 assert.match(rows[2].innerHTML, /aria-label="Leg 3: Position"/);
 assert.equal(elements.lChart.innerHTML, '');
+const ids = new Set();
+for (const row of rows) {
+  const labels = [...row.innerHTML.matchAll(/<label for="([^"]+)">([^<]+)<\/label>/g)];
+  assert.deepEqual(labels.map(match => match[2]), ['Position', 'Option type', 'Strike', 'Premium']);
+  for (const [, id, label] of labels) {
+    assert.ok(!ids.has(id), 'each leg needs distinct label targets');
+    ids.add(id);
+    assert.match(row.innerHTML, new RegExp('<(?:select|input)[^>]*id="' + id + '"'));
+    assert.match(row.innerHTML, new RegExp('aria-label="Leg [0-9]+: ' + label + '"'));
+  }
+}
 console.log('Adding a leg focuses its first control without affecting initial page focus');
