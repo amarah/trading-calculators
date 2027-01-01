@@ -43,6 +43,10 @@ then expand when needed to include every option strike with padding. This
 preserves tight spreads, deep strikes, and narrow profit zones when calculating
 plotted extrema and breakevens. Results still exclude prices outside the
 displayed range, and breakevens are rounded for display.
+Breakevens and dollar amounts smaller than $1 retain up to eight decimal
+places. Nonzero amounts below 0.00000001 use scientific notation instead of
+appearing as zero. This display precision does not imply market tick-size
+support or executable prices.
 
 The probability calculator's one-standard-deviation price range uses the same
 drift and volatility as its probability estimate. It spans approximately the
